@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Your Gift 🎁</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --rose: #e8b4b8;
+            --rose-dark: #c9979b;
+            --blush: #fff0f3;
+            --cream: #fdfbf7;
+            --warm-white: #faf8f5;
+            --text-dark: #4a3f3f;
+            --text-medium: #6b5c5c;
+            --text-light: #8a7a7a;
+            --card-bg: rgba(255,255,255,0.7);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(180deg, var(--cream) 0%, var(--blush) 50%, var(--warm-white) 100%);
+            min-height: 100vh;
+            min-height: 100dvh;
+            color: var(--text-dark);
+        }
+
+        /* Floating elements */
+        .bg-elements {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .float-item {
+            position: absolute;
+            font-size: 18px;
+            opacity: 0.3;
+            animation: float 12s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(10px, -15px); }
+            50% { transform: translate(-5px, 10px); }
+            75% { transform: translate(8px, 5px); }
+        }
+
+        /* Back button */
+        .back-btn {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 16px;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            color: var(--text-medium);
+            text-decoration: none;
+            font-size: 14px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            transition: all 0.2s;
+        }
+
+        .back-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding: 70px 20px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Gift reveal */
+        .gift-header {
+            text-align: center;
+            margin-bottom: 28px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .gift-emoji {
+            font-size: 56px;
+            display: block;
+            margin-bottom: 16px;
+            animation: pop 0.6s ease 0.3s both;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0); }
+            70% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .gift-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 28px;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .gift-subtitle {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        /* App card */
+        .app-card {
+            width: 100%;
+            max-width: 340px;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 28px 24px;
+            box-shadow: 0 8px 32px rgba(200,150,150,0.12);
+            animation: slideUp 0.6s ease 0.2s both;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .app-icon {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 18px;
+            background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 4px 16px rgba(200,150,150,0.3);
+        }
+
+        .app-name {
+            font-family: 'DM Serif Display', serif;
+            font-size: 22px;
+            text-align: center;
+            margin-bottom: 6px;
+        }
+
+        .app-tagline {
+            font-size: 13px;
+            color: var(--text-light);
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        /* Features */
+        .features {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            background: rgba(255,255,255,0.6);
+            border-radius: 12px;
+            transition: all 0.2s;
+        }
+
+        .feature:active {
+            background: rgba(255,255,255,0.9);
+        }
+
+        .feature-icon {
+            font-size: 18px;
+        }
+
+        .feature-text {
+            font-size: 14px;
+            color: var(--text-medium);
+        }
+
+        /* Download button */
+        .download-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 16px 24px;
+            background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+            border: none;
+            border-radius: 14px;
+            color: #fff;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(200,150,150,0.35);
+            transition: all 0.2s;
+        }
+
+        .download-btn:active {
+            transform: scale(0.98);
+        }
+
+        .download-btn svg {
+            width: 22px;
+            height: 22px;
+            fill: #fff;
+        }
+
+        /* QR section */
+        .qr-section {
+            margin-top: 20px;
+            padding: 16px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .qr-section p {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+
+        .qr-placeholder {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: var(--text-light);
+        }
+
+        /* Love note */
+        .love-note {
+            width: 100%;
+            max-width: 340px;
+            margin-top: 28px;
+            padding: 24px 20px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 16px;
+            text-align: center;
+            animation: slideUp 0.6s ease 0.4s both;
+        }
+
+        .love-note p {
+            font-size: 14px;
+            color: var(--text-medium);
+            line-height: 1.7;
+        }
+
+        .signature {
+            font-family: 'DM Serif Display', serif;
+            font-size: 20px;
+            color: var(--rose-dark);
+            margin-top: 16px;
+        }
+
+        /* Small phones */
+        @media (max-width: 360px) {
+            .container {
+                padding: 60px 16px 32px;
+            }
+            
+            .app-card {
+                padding: 24px 20px;
+            }
+            
+            .gift-title {
+                font-size: 24px;
+            }
+        }
+
+        /* Larger screens */
+        @media (min-width: 480px) {
+            .container {
+                padding-top: 90px;
+            }
+            
+            .app-card, .love-note {
+                max-width: 380px;
+            }
+            
+            .gift-title {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background elements -->
+    <div class="bg-elements">
+        <div class="float-item" style="top: 15%; left: 10%; animation-delay: 0s;">💕</div>
+        <div class="float-item" style="top: 25%; right: 12%; animation-delay: 2s;">✿</div>
+        <div class="float-item" style="bottom: 35%; left: 8%; animation-delay: 4s;">♡</div>
+        <div class="float-item" style="bottom: 20%; right: 15%; animation-delay: 6s;">❀</div>
+    </div>
+
+    <!-- Back button -->
+    <a href="index.html" class="back-btn">← Back</a>
+
+    <!-- Main content -->
+    <div class="container">
+        <!-- Header -->
+        <div class="gift-header">
+            <span class="gift-emoji">🎁</span>
+            <h1 class="gift-title">Your Special Gift</h1>
+            <p class="gift-subtitle">Made with love, just for you</p>
+        </div>
+
+        <!-- App card -->
+        <div class="app-card">
+            <div class="app-icon">💝</div>
+            <h2 class="app-name">You&Me</h2>
+
+            <div class="features">
+                <div class="feature">
+                    <span class="feature-icon">📸</span>
+                    <span class="feature-text">Our favorite memories</span>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">🎵</span>
+                    <span class="feature-text">Exchange of emotions</span>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">📅</span>
+                    <span class="feature-text">Important dates</span>
+                </div>
+            </div>
+
+            <!-- Replace # with your APK download link -->
+            <a href="https://expo.dev/accounts/venchik/projects/you-and-me/builds/85ffb286-c850-4ac2-918a-7951a9592beb" class="download-btn">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M17.523 15.341c-.5 0-.904.405-.904.904 0 .5.405.904.904.904.5 0 .904-.405.904-.904 0-.5-.405-.904-.904-.904zm-11.046 0c-.5 0-.904.405-.904.904 0 .5.405.904.904.904.5 0 .904-.405.904-.904 0-.5-.405-.904-.904-.904zm11.406-5.963l1.993-3.452a.416.416 0 00-.152-.567.416.416 0 00-.567.152l-2.018 3.497c-1.549-.707-3.29-1.102-5.139-1.102s-3.59.395-5.139 1.102L4.843 5.511a.416.416 0 00-.567-.152.416.416 0 00-.152.567l1.993 3.452C2.688 11.363.343 14.89.343 18.995h23.314c0-4.105-2.345-7.632-5.774-9.617z"/>
+                </svg>
+                Download for Android
+            </a>
+        </div>
+
+        <!-- Love note -->
+        <div class="love-note">
+            <p>
+                I created this app just for you because you deserve 
+                something as unique and special as you are. 
+                I hope it brings a smile to your face every time you open it.
+                <br><br>
+                Happy Birthday, my love! 🎂
+            </p>
+            <div class="signature">Forever Yours ♥</div>
+        </div>
+    </div>
+</body>
+</html>

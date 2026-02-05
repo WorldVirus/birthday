@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday, My Love 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Great+Vibes&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --peach: #e8a090;
+            --peach-light: #fce8e2;
+            --peach-dark: #c97b6b;
+            --coral: #e07860;
+            --cream: #fef9f6;
+            --text-dark: #5c4845;
+            --gold: #d4a574;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #fef9f6 0%, #fce8e2 30%, #fef5f0 60%, #fdf0eb 100%);
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+        }
+
+        /* Floating Hearts Background */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            animation: floatUp 8s ease-in-out infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.5;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Sparkle Effect */
+        .sparkle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkle 1.5s ease-out forwards;
+            z-index: 1000;
+        }
+
+        @keyframes sparkle {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.5) rotate(180deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: scale(0) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main Container */
+        .postcard-container {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Envelope */
+        .envelope-wrapper {
+            perspective: 1200px;
+            margin-bottom: 60px;
+        }
+
+        .envelope {
+            width: min(80vw, 340px);
+            height: min(52vw, 220px);
+            position: relative;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.4s ease;
+        }
+
+        .envelope:active {
+            transform: scale(0.98);
+        }
+
+        .envelope.opened .flap {
+            transform: rotateX(180deg);
+        }
+
+        .envelope.opened .card {
+            transform: translateY(-105%);
+        }
+
+        .envelope-body {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(165deg, #fffaf8 0%, #fef5f0 40%, #fceee8 100%);
+            border-radius: 4px 4px 6px 6px;
+            box-shadow: 
+                0 2px 4px rgba(0,0,0,0.04),
+                0 8px 24px rgba(200,120,100,0.12),
+                inset 0 1px 0 rgba(255,255,255,0.9);
+            overflow: hidden;
+        }
+
+        /* Paper texture */
+        .envelope-body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(139,109,92,0.008) 2px,
+                    rgba(139,109,92,0.008) 4px
+                );
+            pointer-events: none;
+        }
+
+        /* Inner shadow for depth */
+        .envelope-body::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            box-shadow: inset 0 -20px 40px -20px rgba(139,109,92,0.1);
+            pointer-events: none;
+        }
+
+        /* Bottom flap (triangle at bottom, visible) */
+        .envelope-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 55%;
+            background: linear-gradient(170deg, #fdf3ed 0%, #fceee6 100%);
+            clip-path: polygon(0 100%, 50% 20%, 100% 100%);
+            z-index: 1;
+        }
+
+        /* Main flap (top triangle that opens) */
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 65%;
+            background: linear-gradient(180deg, #e8b8a8 0%, #f0d4c8 30%, #faf0ea 100%);
+            clip-path: polygon(0 0, 50% 75%, 100% 0);
+            transform-origin: top center;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2;
+            box-shadow: 0 2px 8px rgba(200,120,100,0.1);
+        }
+
+        .flap::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.02) 100%);
+        }
+
+        .seal {
+            position: absolute;
+            top: 38%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 44px;
+            height: 44px;
+            background: radial-gradient(circle at 30% 30%, #f0c4a8, #e0a088);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 
+                0 2px 6px rgba(200,120,100,0.3),
+                inset 0 1px 2px rgba(255,255,255,0.6),
+                inset 0 -1px 2px rgba(0,0,0,0.08);
+            z-index: 3;
+            animation: pulse 2.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.03); }
+        }
+
+        .card {
+            position: absolute;
+            top: 12%;
+            left: 6%;
+            width: 88%;
+            height: 80%;
+            background: #ffffff;
+            border-radius: 3px;
+            transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
+            box-shadow: 
+                0 1px 3px rgba(0,0,0,0.08),
+                0 4px 12px rgba(0,0,0,0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 16px;
+        }
+
+        .card-content {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(1.3rem, 4vw, 1.8rem);
+            color: #b06050;
+            line-height: 1.5;
+            font-weight: 400;
+            text-shadow: 0 1px 1px rgba(0,0,0,0.05);
+        }
+
+        .click-hint {
+            position: absolute;
+            bottom: -45px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--peach);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+            opacity: 0.7;
+            animation: fadeInOut 2s ease-in-out infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        /* Main Message Section */
+        .message-section {
+            max-width: 600px;
+            text-align: center;
+            padding: 40px 20px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+            pointer-events: none;
+        }
+
+        .message-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .birthday-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.5rem, 10vw, 5rem);
+            background: linear-gradient(135deg, var(--peach), var(--coral), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 2px 4px rgba(200,120,100,0.3));
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { filter: drop-shadow(0 2px 4px rgba(200,120,100,0.3)) brightness(1); }
+            50% { filter: drop-shadow(0 2px 8px rgba(200,120,100,0.5)) brightness(1.1); }
+        }
+
+        .birthday-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1rem, 3vw, 1.4rem);
+            color: var(--peach);
+            font-style: italic;
+            margin-bottom: 28px;
+            letter-spacing: 2px;
+        }
+
+        .love-message {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            color: var(--text-dark);
+            line-height: 1.9;
+            max-width: 500px;
+            margin: 0 auto 40px;
+            font-weight: 400;
+        }
+
+        /* Decorative Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin: 28px 0;
+        }
+
+        .divider-line {
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--peach), transparent);
+        }
+
+        .divider-heart {
+            font-size: 1.3rem;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            35% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            55% { transform: scale(1); }
+        }
+
+        /* Gift Button */
+        .gift-section {
+            margin-top: 32px;
+            text-align: center;
+        }
+
+        .gift-intro {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: var(--peach);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .gift-button {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 36px;
+            background: linear-gradient(135deg, var(--peach), var(--coral));
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            box-shadow: 
+                0 8px 30px rgba(200,120,100,0.35),
+                0 0 0 3px rgba(255,255,255,0.2);
+        }
+
+        .gift-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .gift-button:active {
+            transform: scale(0.97);
+        }
+
+        .gift-button:hover::before {
+            left: 100%;
+        }
+
+        .gift-icon {
+            font-size: 1.5rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        /* Confetti */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        /* Fireworks */
+        .firework {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .firework-particle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            animation: fireworkExplode 1.5s ease-out forwards;
+        }
+
+        @keyframes fireworkExplode {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 360px) {
+            .postcard-container {
+                padding: 50px 16px 32px;
+            }
+            
+            .envelope {
+                width: 90vw;
+                height: 60vw;
+            }
+            
+            .gift-button {
+                padding: 14px 28px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (min-width: 480px) {
+            .postcard-container {
+                padding-top: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Confetti Container -->
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <!-- Main Content -->
+    <div class="postcard-container">
+        <!-- Envelope -->
+        <div class="envelope-wrapper">
+            <div class="envelope" id="envelope">
+                <div class="envelope-body"></div>
+                <div class="envelope-bottom"></div>
+                <div class="card">
+                    <div class="card-content">
+                        A special surprise<br>awaits you... 💕
+                    </div>
+                </div>
+                <div class="flap"></div>
+                <div class="seal">💌</div>
+                <div class="click-hint">Tap to open</div>
+            </div>
+        </div>
+
+        <!-- Message Section -->
+        <div class="message-section" id="messageSection">
+            <h1 class="birthday-title">Happy Birthday</h1>
+            <p class="birthday-subtitle">To The Love of My Life</p>
+
+            <div class="divider">
+                <span class="divider-line"></span>
+                <span class="divider-heart">💕</span>
+                <span class="divider-line"></span>
+            </div>
+
+            <p class="love-message">
+                On this beautiful day, I want you to know how incredibly special you are to me. 
+                Every moment with you is a treasure, and I'm so grateful to celebrate another year 
+                of your amazing life. You make my world brighter just by being in it.
+                <br><br>
+                I have a special gift waiting for you...
+            </p>
+
+            <div class="gift-section">
+                <p class="gift-intro">✨ Your Special Gift Awaits ✨</p>
+                <a href="app.html" class="gift-button" id="giftButton">
+                    <span class="gift-icon">🎁</span>
+                    <span>Open Your Gift</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createFloatingHearts() {
+            const container = document.getElementById('heartsContainer');
+            const hearts = ['💕', '💖', '💗', '💓', '💝', '🌸', '✨'];
+            
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 8 + 's';
+                heart.style.animationDuration = (6 + Math.random() * 4) + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        // Sparkle effect on touch/mouse
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            sparkle.style.background = ['#e8a090', '#f0c4a8', '#fce8e2', '#d4a574'][Math.floor(Math.random() * 4)];
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 1500);
+        }
+
+        let sparkleThrottle = false;
+        document.addEventListener('touchmove', (e) => {
+            if (!sparkleThrottle && Math.random() > 0.7) {
+                const touch = e.touches[0];
+                createSparkle(touch.clientX, touch.clientY);
+                sparkleThrottle = true;
+                setTimeout(() => sparkleThrottle = false, 100);
+            }
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (!sparkleThrottle && Math.random() > 0.85) {
+                createSparkle(e.clientX, e.clientY);
+                sparkleThrottle = true;
+                setTimeout(() => sparkleThrottle = false, 50);
+            }
+        });
+
+        // Envelope open animation
+        const envelope = document.getElementById('envelope');
+        const messageSection = document.getElementById('messageSection');
+        let envelopeOpened = false;
+
+        envelope.addEventListener('click', () => {
+            if (!envelopeOpened) {
+                envelopeOpened = true;
+                envelope.classList.add('opened');
+                launchConfetti();
+                createFirework(window.innerWidth / 2, window.innerHeight / 3);
+                
+                setTimeout(() => {
+                    messageSection.classList.add('visible');
+                    messageSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 1000);
+            }
+        });
+
+        // Confetti
+        function launchConfetti() {
+            const container = document.getElementById('confettiContainer');
+            const colors = ['#e8a090', '#f0c4a8', '#fce8e2', '#e07860', '#d4a574', '#f5d4c8'];
+            
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.style.cssText = `
+                        position: absolute;
+                        left: ${Math.random() * 100}%;
+                        top: -10px;
+                        width: ${6 + Math.random() * 6}px;
+                        height: ${6 + Math.random() * 6}px;
+                        background: ${colors[Math.floor(Math.random() * colors.length)]};
+                        border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+                        transform: rotate(${Math.random() * 360}deg);
+                    `;
+                    
+                    container.appendChild(confetti);
+                    
+                    confetti.animate([
+                        { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                        { transform: `translateY(${window.innerHeight + 100}px) rotate(${Math.random() * 720}deg)`, opacity: 0.5 }
+                    ], {
+                        duration: 2500 + Math.random() * 2000,
+                        easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                    }).onfinish = () => confetti.remove();
+                }, i * 25);
+            }
+        }
+
+        // Firework effect
+        function createFirework(x, y) {
+            const colors = ['#e8a090', '#f0c4a8', '#fce8e2', '#e07860', '#d4a574', '#f5d4c8'];
+            const firework = document.createElement('div');
+            firework.className = 'firework';
+            firework.style.left = x + 'px';
+            firework.style.top = y + 'px';
+            document.body.appendChild(firework);
+
+            for (let i = 0; i < 24; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'firework-particle';
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                const angle = (Math.PI * 2 / 24) * i;
+                const distance = 40 + Math.random() * 80;
+                particle.style.setProperty('--tx', `${Math.cos(angle) * distance}px`);
+                particle.style.setProperty('--ty', `${Math.sin(angle) * distance}px`);
+                
+                firework.appendChild(particle);
+            }
+
+            setTimeout(() => firework.remove(), 1500);
+        }
+
+        // Gift button effect
+        const giftButton = document.getElementById('giftButton');
+        giftButton.addEventListener('mouseenter', () => {
+            const rect = giftButton.getBoundingClientRect();
+            createFirework(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        });
+
+        // Initialize
+        createFloatingHearts();
+    </script>
+</body>
+</html>
